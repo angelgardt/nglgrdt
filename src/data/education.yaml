@@ -17,7 +17,7 @@
     ru: "специальность 45.04.03 «Фундаментальная и прикладная лингвистика»"
     en: "Field of Study 45.04.03 “Fundamental and Applied Linguistics”"
   qualification: { ru: "«Магистр»" }
-  gpa: { ru: "8.44 / 10", en: "8.44 / 10" }
+  gpa: { ru: "8.66 / 10", en: "8.66 / 10" }
   thesis:
     title:
       ru: "Разработка приложения на базе распознавания речи для работы над произношением у изучающих РКИ"
@@ -42,7 +42,6 @@
       reviewer: { ru: "10 / A+ / “отлично”", en: "10 / A+ / “Excellent”" }
       commission: { ru: "10 / A+ / “отлично”", en: "10 / A+ / “Excellent”" }
   tags: [linguistics]
-  notes: "На старом сайте GPA был скрыт. Расхождение источников: на старом сайте GPA 8.44 / 10, в прототипе (migration/sources/ru/education.json) — 8.66/10. Записано значение со старого сайта."
 
 - id: hse-psy
   level: bachelor
