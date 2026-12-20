@@ -1,5 +1,21 @@
 ---
-import Placeholder from '../components/Placeholder.astro'
+import Intro from '../components/Intro.astro'
+import Layout from '../layouts/Layout.astro'
+import { href } from '../lib/links'
+import { en } from '../i18n/en'
 ---
 
-<Placeholder locale="en" />
+<Layout locale="en" path="/">
+  <Intro locale="en" />
+  <a class="cv" href={href('/cv/', 'ru')} hreflang="ru">
+    {en.fullCV} →
+  </a>
+</Layout>
+<style>
+  .cv {
+    display: inline-block;
+    margin-top: var(--s6);
+    font-weight: var(--bold);
+    font-size: var(--h3);
+  }
+</style>
