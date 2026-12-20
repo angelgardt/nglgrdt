@@ -14,7 +14,7 @@
   level: { ru: "A2", en: "A2" }
 
 - id: ukrainian
-  name: { ru: "украинский", en: "Ukranian" }
+  name: { ru: "украинский", en: "Ukrainian" }
   level: { ru: "B1", en: "B1" }
 
 - id: turkish

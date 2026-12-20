@@ -2,6 +2,7 @@
 # Места работы и роли. Курсы позиции лежат в courses.yaml.
 
 - id: hse-psy-teacher
+  featured: true
   kind: teaching
   role: { ru: "преподаватель", en: "Teacher" }
   organization:
@@ -58,9 +59,10 @@
   tags: [teaching]
 
 - id: profilum-product-researcher
+  featured: true
   kind: research
   role: { ru: "продуктовый исследователь", en: "Product Researcher" }
-  organization: { ru: "Профилум", en: "Profulim" }
+  organization: { ru: "Профилум", en: "Profilum" }
   start: "2023-10"
   end: "2024-05"
   description:
@@ -68,6 +70,7 @@
   tags: [ux-research, research-design, stats]
 
 - id: hse-uxlab-research-intern
+  featured: true
   kind: academic
   role: { ru: "стажёр-исследователь", en: "Research Assistant" }
   organization:
@@ -79,7 +82,7 @@
   start: "2018-06"
   end: "2023-10"
   description:
-    ru: "планирование и проведение поведенческих, нейро- и психометрических исследований, работа в исследовательских проектах, сбор и анализ данных, написание статей и отчётов, участие в регулярных рабочих собрания, научных семинарах и конференциях"
+    ru: "планирование и проведение поведенческих, нейро- и психометрических исследований, работа в исследовательских проектах, сбор и анализ данных, написание статей и отчётов, участие в регулярных рабочих собраниях, научных семинарах и конференциях"
     en: "planning and conducting behavioral, neuro and psychometric research, working in research projects, collecting data, data analysis, writing reports and articles, participating in regular meetings, scientific seminars and conferences"
   tags: [cognitive, psychometrics, research-design]
 
@@ -101,7 +104,7 @@
 
 - id: uxlab-cogsem-coordinator
   kind: management
-  role: { ru: "координатор мероприятия", en: "Event Administator" }
+  role: { ru: "координатор мероприятия", en: "Event Administrator" }
   organization:
     ru: "Национальный исследовательский университет «Высшая школа экономики»"
     en: "HSE University"
@@ -161,7 +164,7 @@
     en: "Laboratory for Cognitive Psychology of Digital Interfaces User"
   context:
     ru: "летняя школа «Прикладная когнитивная наука»"
-    en: "Summer school ”Applied Cognitive Science”"
+    en: "Summer school “Applied Cognitive Science”"
   start: "2021-03"
   end: "2021-07"
   description:
@@ -185,7 +188,7 @@
   end: "2021-05"
   description:
     ru: "координация работы команды преподавателей, коммуникация со слушателями, организация сбора и отбора заявок, техническое сопровождение занятий, выдача сертификатов"
-    en: "workflow control, comunicating with participants, participants recruitment, classes technical support, certificates issuance"
+    en: "workflow control, communicating with participants, participants recruitment, classes technical support, certificates issuance"
   tags: [management]
 
 - id: sps-2021-program-deputy-head
@@ -274,7 +277,7 @@
   end: "2020-03"
   description:
     ru: "отбор команды, координация работы команды (около 10 человек), проектирование учебной программы, отбор семинаристов, методическая работа с материалами семинаристов, коммуникация с администрацией университета, сбор обратной связи от участников, техническое сопровождение занятий, работа с вовлеченностью, создание руководства по организации рабочего процесса"
-    en: "workflow control (about 10 people), syllabus develompent, team recruitment, theachers recruitment, seminarists' teaching materials quality control, communication with university administration, participants feedback collection, classes technical support, employee engagement, creating a workflow guide"
+    en: "workflow control (about 10 people), syllabus development, team recruitment, teachers recruitment, seminarists' teaching materials quality control, communication with university administration, participants feedback collection, classes technical support, employee engagement, creating a workflow guide"
   tags: [management, teaching]
 
 - id: psychopy-2019-coordinator
@@ -324,7 +327,7 @@
   end: "present"
   description:
     ru: "разработка корпоративного стиля, написание брендбука, периодический ребрендинг"
-    en: "corporate style development, reccurent rebranding"
+    en: "corporate style development, recurrent rebranding"
 
 - id: uxlab-site-editor
   kind: other
@@ -353,7 +356,7 @@
     ru: "чтение лекций и проведение практических занятий на психологическую и смежные тематики"
     en: "lecturing and teaching (psychology and related topics)"
   tags: [teaching]
-  notes: "На старом сайте вместо дат: «по запросу организаторов»"
+  dateLabel: { ru: "по запросу организаторов", en: "at the organizers’ request" }
 
 - id: hse-lyceum-guest-lecturer
   kind: other
@@ -366,7 +369,7 @@
     ru: "чтение лекций и проведение практических занятий на психологическую и смежные тематики"
     en: "lecturing and teaching (psychology and related topics)"
   tags: [teaching]
-  notes: "На старом сайте вместо дат: «по запросу организаторов»"
+  dateLabel: { ru: "по запросу организаторов", en: "at the organizers’ request" }
 
 - id: student-org-committee-head
   kind: other
