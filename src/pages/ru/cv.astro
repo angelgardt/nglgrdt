@@ -1,0 +1,213 @@
+---
+import { getCollection } from 'astro:content'
+import Layout from '../../layouts/Layout.astro'
+import Entry from '../../components/Entry.astro'
+import Education from '../../components/Education.astro'
+import Timeline from '../../components/Timeline.astro'
+import Work from '../../components/Work.astro'
+import Tag from '../../components/Tag.astro'
+import { ru } from '../../i18n/ru'
+import { visible, formatPeriod, positionPeriod, recentFirst } from '../../lib/display'
+const [jobs, classes, schools, training, awards, langs, abilities, hobbies, dictionary] =
+  await Promise.all([
+    getCollection('positions'),
+    getCollection('courses'),
+    getCollection('education'),
+    getCollection('extra-education'),
+    getCollection('achievements'),
+    getCollection('languages'),
+    getCollection('skills'),
+    getCollection('interests'),
+    getCollection('tags'),
+  ])
+const courses = classes.map((c) => c.data).filter(visible)
+const positions = jobs
+  .map((e) => e.data)
+  .filter(visible)
+  .map((p) => {
+    const nested = courses.filter((c) => c.position === p.id)
+    return { ...p, ...positionPeriod(p, nested), nested }
+  })
+const education = schools
+  .map((e) => e.data)
+  .filter(visible)
+  .sort(recentFirst)
+const extra = training.map((e) => e.data).filter(visible)
+const achievements = awards.map((e) => e.data).filter(visible)
+const languages = langs.map((e) => e.data).filter(visible)
+const skills = abilities.map((e) => e.data).filter(visible)
+const interests = hobbies.map((e) => e.data).filter(visible)
+const used = new Set(
+  [...positions, ...positions.flatMap((p) => p.nested), ...extra, ...achievements].flatMap(
+    (e) => e.tags,
+  ),
+)
+const tags = dictionary.map((e) => e.data).filter((t) => used.has(t.id))
+const sections = { work: positions, education, extra, achievements, languages, skills, interests }
+const ids = Object.keys(sections) as (keyof typeof sections)[]
+---
+
+<Layout locale="ru" title={ru.fullCV}>
+  <h1>{ru.fullCV}</h1>
+  <nav class="row" aria-label={ru.contents}>
+    {ids
+      .filter((id) => sections[id].length)
+      .map((id) => (
+        <a href={'#' + id} data-target={id}>
+          {ru[id]}
+        </a>
+      ))}
+  </nav>
+  <div class="row" data-cv-filter hidden role="group" aria-label={ru.filterCV}>
+    <Tag filter="all" pressed>
+      {ru.all}
+    </Tag>
+    {tags.map((tag) => (
+      <Tag filter={tag.id}>{tag.label.ru}</Tag>
+    ))}
+  </div>
+  {positions.length > 0 && (
+    <section id="work" data-filtered>
+      <h2>{ru.work}</h2>
+      {Object.entries(ru.kinds).map(([kind, title]) => {
+        const items = positions.filter((p) => p.kind === kind)
+        return (
+          items.length > 0 && (
+            <div data-subsection>
+              <h3>{title}</h3>
+              <Timeline items={items}>
+                {(p: (typeof positions)[number], old: boolean) => (
+                  <Work position={p} courses={p.nested} tags={tags} old={old} />
+                )}
+              </Timeline>
+            </div>
+          )
+        )
+      })}
+    </section>
+  )}
+  {education.length > 0 && (
+    <section id="education">
+      <h2>{ru.education}</h2>
+      {education.map((e) => (
+        <Education education={e} />
+      ))}
+    </section>
+  )}
+  {extra.length > 0 && (
+    <section id="extra" data-filtered>
+      <h2>{ru.extra}</h2>
+      {Object.entries(ru.training).map(([kind, title]) => {
+        const items = extra.filter((e) => e.kind === kind)
+        return (
+          items.length > 0 && (
+            <div data-subsection>
+              <h3>{title}</h3>
+              <Timeline items={items}>
+                {(e: (typeof extra)[number]) => (
+                  <Entry period={formatPeriod(e)}>
+                    <strong>{e.title.ru}</strong>
+                    <p>
+                      {[e.track, e.organizer, e.organization, e.platform]
+                        .map((v) => v?.ru)
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </p>
+                  </Entry>
+                )}
+              </Timeline>
+            </div>
+          )
+        )
+      })}
+    </section>
+  )}
+  {achievements.length > 0 && (
+    <section id="achievements" data-filtered>
+      <h2>{ru.achievements}</h2>
+      <Timeline items={achievements}>
+        {(e: (typeof achievements)[number]) => (
+          <Entry period={formatPeriod(e)}>
+            <strong>{e.title.ru}</strong>
+            <p>{[e.context?.ru, e.organization?.ru].filter(Boolean).join(' · ')}</p>
+          </Entry>
+        )}
+      </Timeline>
+    </section>
+  )}
+  {languages.length > 0 && (
+    <section id="languages">
+      <h2>{ru.languages}</h2>
+      <dl class="measure">
+        {languages.map((l) => (
+          <div class="row">
+            <dt>{l.name.ru}</dt>
+            <dd>{l.level?.ru}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+  {skills.length > 0 && (
+    <section id="skills">
+      <h2>{ru.skills}</h2>
+      {skills.map((s) => (
+        <div class="group stack measure">
+          <h3>{s.title.ru}</h3>
+          {s.items.length > 0 && <p>{s.items.map((i) => i.ru).join(', ')}</p>}
+          {s.subgroups.map((g) => (
+            <p>
+              <strong>{g.title.ru}</strong> — {g.items.map((i) => i.ru).join(', ')}
+            </p>
+          ))}
+        </div>
+      ))}
+    </section>
+  )}
+  {interests.length > 0 && (
+    <section id="interests">
+      <h2>{ru.interests}</h2>
+      {interests.map((g) => (
+        <div class="group stack measure">
+          <h3>{g.title.ru}</h3>
+          <p>{g.items.map((i) => i.ru).join(' · ')}</p>
+        </div>
+      ))}
+    </section>
+  )}
+</Layout>
+<style>
+  nav {
+    margin-block: var(--s5) var(--s6);
+    column-gap: var(--s5);
+    font-size: var(--small);
+  }
+  section {
+    margin-top: var(--section);
+    scroll-margin-top: var(--s5);
+  }
+  h2 {
+    margin-bottom: var(--s5);
+  }
+  h3 {
+    margin-bottom: var(--s4);
+  }
+  [data-subsection] + [data-subsection] {
+    margin-top: var(--s6);
+  }
+  .group {
+    padding-block: var(--s5);
+    border-top: var(--border);
+  }
+  .group h3 {
+    margin: 0;
+  }
+  dl > div {
+    justify-content: space-between;
+    border-top: var(--border);
+    padding-block: var(--s2);
+  }
+  dt::first-letter {
+    text-transform: uppercase;
+  }
+</style>

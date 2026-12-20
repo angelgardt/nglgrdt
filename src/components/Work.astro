@@ -1,0 +1,67 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import Entry from './Entry.astro'
+import Timeline from './Timeline.astro'
+import Tag from './Tag.astro'
+import { formatPeriod, recentFirst } from '../lib/display'
+import { ru } from '../i18n/ru'
+interface Props {
+  position: CollectionEntry<'positions'>['data']
+  courses: CollectionEntry<'courses'>['data'][]
+  tags: CollectionEntry<'tags'>['data'][]
+  old: boolean
+}
+const { position: p, courses, tags, old } = Astro.props
+const items = courses.map((c) => {
+  const runs = [...c.runs].sort(recentFirst)
+  return { ...c, runs, start: runs[0].start, end: runs[0].end }
+})
+---
+
+<Entry period={p.dateLabel?.ru ?? formatPeriod(p)}>
+  <h4>{p.role.ru}</h4>
+  <p>{[p.organization.ru, p.unit?.ru, p.context?.ru].filter(Boolean).join(' · ')}</p>
+  {p.description && <p>{p.description.ru}</p>}
+  {p.tags.length > 0 && (
+    <div class="row">
+      {tags
+        .filter((t) => p.tags.includes(t.id))
+        .map((t) => (
+          <Tag>{t.label.ru}</Tag>
+        ))}
+    </div>
+  )}
+  {items.length > 0 && (
+    <div class="stack" data-subsection>
+      <strong>{ru.courses}</strong>
+      <Timeline items={items} years={2} expanded={old}>
+        {(course: (typeof items)[number]) => (
+          <div class="course stack">
+            <strong>{course.title.ru}</strong>
+            {course.runs.map((run) => (
+              <div>
+                <div class="meta">{formatPeriod(run)}</div>
+                {run.role && <p>{run.role.ru}</p>}
+                {run.duties && <p>{run.duties.ru}</p>}
+              </div>
+            ))}
+            {course.materialsUrl && <a href={course.materialsUrl}>{ru.materials}</a>}
+          </div>
+        )}
+      </Timeline>
+    </div>
+  )}
+</Entry>
+<style>
+  h4 {
+    margin: 0;
+    font: var(--bold) var(--h3)/var(--tight) var(--font);
+  }
+  h4::first-letter {
+    text-transform: uppercase;
+  }
+  .course {
+    padding-block: var(--s4);
+    border-top: var(--border);
+  }
+</style>

@@ -7,9 +7,9 @@ export const en = {
   source: 'Source code',
   contact: 'Contact me',
   home: 'Home',
-  data: 'Data preview (in Russian)',
-  building: 'The site is under construction.',
   missing: 'Page not found',
   skip: 'Skip to content',
   guide: 'Style guide',
+  expertise: 'Areas of expertise',
+  fullCV: 'Full CV (in Russian)',
 } as const

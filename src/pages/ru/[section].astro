@@ -1,0 +1,120 @@
+---
+import { getEntry } from 'astro:content'
+import { sections } from '../../sections'
+import Layout from '../../layouts/Layout.astro'
+import Entry from '../../components/Entry.astro'
+import Timeline from '../../components/Timeline.astro'
+import { ru } from '../../i18n/ru'
+import { recentFirst, formatPeriod, publicationsFirst, authorHighlight } from '../../lib/display'
+export async function getStaticPaths() {
+  return (await sections()).map((page) => ({ params: { section: page.id }, props: { page } }))
+}
+interface Props {
+  page: Awaited<ReturnType<typeof sections>>[number]
+}
+const { page } = Astro.props
+const profile = (await getEntry('profile', 'profile'))!.data
+const title = ru[page.id]
+---
+
+<Layout locale="ru" title={title}>
+  <h1>{title}</h1>
+  {page.id === 'research' && (
+    <>
+      {page.items.projects.length > 0 && (
+        <section>
+          <h2>{ru.projects}</h2>
+          {page.items.projects.sort(recentFirst).map((p) => (
+            <Entry period={formatPeriod(p)}>
+              <h3>{p.url ? <a href={p.url}>{p.title.ru}</a> : p.title.ru}</h3>
+              {p.role && <p>{p.role.ru}</p>}
+              {p.description && <p>{p.description.ru}</p>}
+              {p.methods.length > 0 && <p class="meta">{p.methods.map((m) => m.ru).join(' · ')}</p>}
+            </Entry>
+          ))}
+        </section>
+      )}
+      {page.items.grants.length > 0 && (
+        <section>
+          <h2>{ru.grants}</h2>
+          {page.items.grants.sort(recentFirst).map((g) => (
+            <Entry period={formatPeriod(g)}>
+              <h3>
+                {g.funder.ru}
+                {g.number && ' № ' + g.number}
+              </h3>
+              <p>{g.title.ru}</p>
+              {g.role && <p class="meta">{g.role.ru}</p>}
+            </Entry>
+          ))}
+        </section>
+      )}
+      {page.items.conferences.length > 0 && (
+        <section>
+          <h2>{ru.conferences}</h2>
+          <Timeline items={page.items.conferences}>
+            {(c: (typeof page.items.conferences)[number]) => (
+              <Entry period={formatPeriod(c)}>
+                <h3>{c.talkTitle.ru}</h3>
+                <p>{c.event.ru}</p>
+                <p class="meta">
+                  {[ru.talkTypes[c.talkType], c.location?.ru].filter(Boolean).join(' · ')}
+                </p>
+              </Entry>
+            )}
+          </Timeline>
+        </section>
+      )}
+    </>
+  )}
+  {page.id === 'publications' &&
+    page.items.sort(publicationsFirst).map((p) => {
+      const url = p.doi
+        ? 'https://doi.org/' + p.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//i, '')
+        : p.url
+      return (
+        <Entry period={String(p.year)}>
+          <p>
+            {p.authors.map((name, i) => {
+              const highlight = authorHighlight(name, profile)
+              return (
+                <>
+                  {i > 0 ? ', ' : ''}
+                  {highlight && <strong>{highlight}</strong>}
+                  {name.slice(highlight.length)}
+                </>
+              )
+            })}
+            {!p.authors.at(-1)?.endsWith('.') && '.'} {url ? <a href={url}>{p.title}</a> : p.title}{' '}
+            // {p.venue}. {p.year}.{p.volume && ' Т. ' + p.volume + '.'}
+            {p.issue && ' № ' + p.issue + '.'}
+            {p.pages && ' С. ' + p.pages + '.'}
+          </p>
+          {p.status !== 'published' && <p class="meta">{ru.status[p.status]}</p>}
+        </Entry>
+      )
+    })}
+  {page.id === 'materials' &&
+    page.items
+      .sort((a, b) => (b.year ?? 0) - (a.year ?? 0))
+      .map((m) => (
+        <Entry period={m.year?.toString() ?? ''}>
+          <h2>{m.url ? <a href={m.url}>{m.title.ru}</a> : m.title.ru}</h2>
+          {[m.context, m.description, m.audience].map((field) => field && <p>{field.ru}</p>)}
+          {m.copyright && <p class="meta">{m.copyright}</p>}
+        </Entry>
+      ))}
+</Layout>
+<style>
+  h1 {
+    margin-bottom: var(--s7);
+  }
+  section > h2 {
+    margin-bottom: var(--s5);
+  }
+  @media (max-width: 767.98px) {
+    h1 {
+      font-size: var(--page-title);
+    }
+  }
+</style>

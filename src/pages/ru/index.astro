@@ -1,5 +1,75 @@
 ---
-import Placeholder from '../../components/Placeholder.astro'
+import { getCollection } from 'astro:content'
+import Layout from '../../layouts/Layout.astro'
+import Intro from '../../components/Intro.astro'
+import Entry from '../../components/Entry.astro'
+import { href } from '../../lib/links'
+import { formatPeriod, positionPeriod, recentFirst, visible } from '../../lib/display'
+import { ru } from '../../i18n/ru'
+const [positions, courses, education] = await Promise.all([
+  getCollection('positions'),
+  getCollection('courses'),
+  getCollection('education'),
+])
+const path = [
+  ...positions
+    .map((e) => e.data)
+    .filter((p) => visible(p) && p.featured)
+    .map((p) => ({
+      ...positionPeriod(
+        p,
+        courses.map((c) => c.data).filter((c) => c.position === p.id),
+      ),
+      label: p.role.ru,
+      org: p.organization.ru,
+      dateLabel: p.dateLabel?.ru,
+    })),
+  ...education
+    .map((e) => e.data)
+    .filter((e) => visible(e) && e.featured)
+    .map((e) => ({
+      start: e.start,
+      end: e.end,
+      label: e.qualification?.ru ?? e.program?.ru ?? e.faculty?.ru,
+      org: e.university.ru,
+      dateLabel: undefined,
+    })),
+]
+  .sort(recentFirst)
+  .slice(0, 6)
 ---
 
-<Placeholder locale="ru" />
+<Layout locale="ru" path="/">
+  <Intro locale="ru" />
+  <section>
+    {path.length > 0 && <h2>{ru.path}</h2>}
+    {path.map((p) => (
+      <Entry
+        period={
+          p.dateLabel ??
+          formatPeriod({
+            start: p.start?.slice(0, 4),
+            end: p.end === 'present' ? p.end : p.end?.slice(0, 4),
+          })
+        }
+      >
+        {p.label && <h3>{p.label}</h3>}
+        <p>{p.org}</p>
+      </Entry>
+    ))}
+    <a href={href('/cv/', 'ru')}>{ru.fullCV} →</a>
+  </section>
+</Layout>
+<style>
+  h2 {
+    margin-bottom: var(--s5);
+  }
+  h3::first-letter {
+    text-transform: uppercase;
+  }
+  a {
+    display: inline-block;
+    margin-top: var(--s4);
+    font-weight: var(--medium);
+  }
+</style>

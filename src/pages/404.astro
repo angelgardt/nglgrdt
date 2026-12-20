@@ -1,13 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import { href } from '../lib/links'
+import { locales } from '../i18n/config'
 import { ui } from '../i18n/ui'
 ---
 
 <Layout locale="en" title="404" noindex>
   <div class="stack">
     <h1>404</h1>
-    {(['en', 'ru'] as const).map((lang) => (
+    {locales.map((lang) => (
       <p lang={lang}>
         {ui[lang].missing} · <a href={href('/', lang)}>{ui[lang].home}</a>
       </p>

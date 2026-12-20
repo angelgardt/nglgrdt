@@ -1,0 +1,129 @@
+---
+import { isEarlier, localDay, recentFirst, type Period } from '../lib/display'
+import { ru } from '../i18n/ru'
+interface Props {
+  items: (Period & { id: string; tags: string[] })[]
+  years?: number
+  expanded?: boolean
+}
+const { items, years = 4, expanded = false } = Astro.props
+const today = localDay(new Date())
+const rows = await Promise.all(
+  [...items].sort(recentFirst).map(async (item, index) => {
+    const old = !expanded && isEarlier(item, today, years)
+    const html = await Astro.slots.render('default', [item, old])
+    return {
+      old,
+      html,
+      attrs: {
+        'data-row': item.id,
+        'data-order': index,
+        'data-end': item.end ?? item.start,
+        'data-pinned': item.pinned ? 'yes' : undefined,
+        'data-tags': item.tags.join(' '),
+      },
+    }
+  }),
+)
+const earlier = rows.filter((r) => r.old)
+---
+
+<div data-timeline={years}>
+  <div data-current>
+    {rows
+      .filter((r) => !r.old)
+      .map((row) => (
+        <div {...row.attrs} set:html={row.html} />
+      ))}
+  </div>
+  <details data-earlier hidden={!earlier.length}>
+    <summary>
+      {ru.earlier} — <span>{earlier.length}</span>
+    </summary>
+    {earlier.map((row) => (
+      <div {...row.attrs} set:html={row.html} />
+    ))}
+  </details>
+</div>
+<style>
+  details {
+    border-block: var(--border);
+    padding-block: var(--s2);
+  }
+</style>
+<script>
+  import { localDay, isEarlier, matchesTags } from '../lib/display'
+  const filters = document.querySelector<HTMLElement>('[data-cv-filter]')
+  const chips = Array.from(filters?.querySelectorAll<HTMLButtonElement>('[data-filter]') ?? [])
+  const timelines = document.querySelectorAll<HTMLElement>('[data-timeline]')
+  const tagsOf = (row: HTMLElement) => ({ tags: row.dataset.tags?.split(' ') ?? [] })
+  function update() {
+    const today = localDay(new Date())
+    const ids = new URLSearchParams(location.search).get('tags')?.split(',') ?? []
+    const selected = chips
+      .map((c) => c.dataset.filter!)
+      .filter((id) => id !== 'all' && ids.includes(id))
+    for (const chip of chips)
+      chip.setAttribute(
+        'aria-pressed',
+        String(
+          chip.dataset.filter === 'all'
+            ? !selected.length
+            : selected.includes(chip.dataset.filter!),
+        ),
+      )
+    // Сначала позиции, затем их курсы. В «Ранее» у позиции не должно быть второго уровня сворачивания.
+    for (const group of timelines) {
+      const parent = group.parentElement?.closest<HTMLElement>('[data-row]')
+      const expanded = parent?.parentElement?.hasAttribute('data-earlier')
+      const current = group.querySelector<HTMLElement>(':scope > [data-current]')!
+      const earlier = group.querySelector<HTMLDetailsElement>(':scope > [data-earlier]')!
+      const rows = Array.from(group.querySelectorAll<HTMLElement>(':scope > * > [data-row]')).sort(
+        (a, b) => Number(a.dataset.order) - Number(b.dataset.order),
+      )
+      let count = 0
+      for (const row of rows) {
+        const nested = Array.from(row.querySelectorAll<HTMLElement>('[data-row]'), tagsOf)
+        row.hidden = !matchesTags(tagsOf(row), selected, nested)
+        const old =
+          !expanded &&
+          isEarlier(
+            { end: row.dataset.end, pinned: row.hasAttribute('data-pinned') },
+            today,
+            Number(group.dataset.timeline),
+          )
+        if (old && !row.hidden) count++
+        ;(old ? earlier : current).append(row)
+      }
+      earlier.hidden = count === 0
+      earlier.querySelector('summary span')!.textContent = String(count)
+      group.hidden = rows.every((r) => r.hidden)
+      if (group.parentElement?.hasAttribute('data-subsection'))
+        group.parentElement.hidden = group.hidden
+    }
+    for (const section of document.querySelectorAll<HTMLElement>('section[data-filtered]')) {
+      section.hidden = !section.querySelector(
+        ':scope > [data-timeline]:not([hidden]),:scope > [data-subsection]:not([hidden])',
+      )
+      const link = document.querySelector<HTMLElement>('[data-target="' + section.id + '"]')
+      if (link) link.hidden = section.hidden
+    }
+  }
+  if (filters) filters.hidden = false
+  for (const button of chips)
+    button.addEventListener('click', () => {
+      const picked = chips
+        .filter((c) => c.dataset.filter !== 'all' && c.getAttribute('aria-pressed') === 'true')
+        .map((c) => c.dataset.filter!)
+      const id = button.dataset.filter!
+      const next =
+        id === 'all' ? [] : picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id]
+      const url = new URL(location.href)
+      if (next.length) url.searchParams.set('tags', next.join(','))
+      else url.searchParams.delete('tags')
+      history.pushState(null, '', url)
+      update()
+    })
+  window.addEventListener('popstate', update)
+  update()
+</script>
