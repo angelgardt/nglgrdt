@@ -1,0 +1,101 @@
+---
+import { getEntry } from 'astro:content'
+import { Picture } from 'astro:assets'
+import Contacts from './Contacts.astro'
+import ContactButton from './ContactButton.astro'
+import FocusCard from './FocusCard.astro'
+import { ui } from '../i18n/ui'
+import type { ImageMetadata } from 'astro'
+const profile = (await getEntry('profile', 'profile'))!.data
+const photos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*', { eager: true })
+import type { Locale } from '../i18n/config'
+import { href } from '../lib/links'
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+---
+
+<section class="hero">
+  <div class="portrait">
+    <Picture
+      src={photos['/' + profile.photo].default}
+      formats={['avif']}
+      fallbackFormat="webp"
+      width={400}
+      height={400}
+      loading="eager"
+      alt={profile.name[locale]}
+    />
+  </div>
+  <div class="stack">
+    <h1>{profile.name[locale]}</h1>
+    <p>{profile.positioning[locale]}</p>
+    <div class="row">
+      <ContactButton locale={locale} />
+      <Contacts />
+    </div>
+  </div>
+</section>
+<section>
+  <h2>{ui[locale].expertise}</h2>
+  <div class="cards">
+    {profile.focusAreas.map((a) => (
+      <FocusCard
+        title={a.title[locale]}
+        text={a.text[locale]}
+        link={locale === 'ru' ? href('/cv/?tags=' + a.tag, 'ru') : undefined}
+      />
+    ))}
+  </div>
+</section>
+<style>
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: var(--s7);
+  }
+  .portrait {
+    width: var(--photo);
+    aspect-ratio: 1;
+    border-radius: var(--portrait);
+    overflow: hidden;
+    flex: none;
+  }
+  .portrait :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .hero p {
+    font-size: var(--h3);
+    max-width: var(--measure);
+  }
+  .hero .row {
+    margin-top: var(--s3);
+    gap: var(--s4);
+  }
+  h2 {
+    margin-bottom: var(--s5);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s4);
+  }
+
+  @media (max-width: 767.98px) {
+    .hero {
+      flex-direction: column;
+      align-items: start;
+      gap: var(--s5);
+    }
+    .portrait {
+      width: var(--photo-mobile);
+    }
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

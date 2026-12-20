@@ -12,4 +12,5 @@ export const en = {
   missing: 'Page not found',
   skip: 'Skip to content',
   guide: 'Style guide',
+  expertise: 'Areas of expertise',
 } as const

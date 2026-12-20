@@ -24,4 +24,6 @@ export const ru = {
   education: 'Образование',
   all: 'Все',
   filter: 'Фильтр примеров',
+  path: 'Кратко о пути',
+  fullCV: 'Подробное CV',
 } as const
