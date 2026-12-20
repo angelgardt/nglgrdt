@@ -1,0 +1,27 @@
+---
+interface Props {
+  period: string
+}
+---
+
+<article>
+  <div class="meta">{Astro.props.period}</div>
+  <div class="stack measure">
+    <slot />
+  </div>
+</article>
+<style>
+  article {
+    display: grid;
+    align-items: start;
+    gap: var(--s2);
+    padding-block: var(--s5);
+    border-top: var(--border);
+  }
+  @media (min-width: 768px) {
+    article {
+      grid-template-columns: var(--dates) minmax(0, 1fr);
+      gap: var(--s6);
+    }
+  }
+</style>

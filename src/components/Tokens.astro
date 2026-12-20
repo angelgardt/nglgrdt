@@ -1,0 +1,88 @@
+---
+import css from '../styles/tokens.css?raw'
+const tokens = [...css.matchAll(/--([\w-]+):\s*([^;}]+)/g)].map(([, name, value]) => ({
+  name,
+  value,
+}))
+const groups = [
+  ['Палитра', tokens.filter((t) => t.value.startsWith('#'))],
+  [
+    'Шрифт и размеры',
+    tokens.filter((t) => /^(font|normal|medium|bold|small|body|h\d|tight|leading)$/.test(t.name)),
+  ],
+  [
+    'Отступы и сетка',
+    tokens.filter((t) =>
+      /^(s\d|measure|container|dates|section|gutter|photo|photo-mobile)$/.test(t.name),
+    ),
+  ],
+  [
+    'Элементы управления',
+    tokens.filter((t) =>
+      /^(icon|target|radius|portrait|pill|hairline|ring|motion|border)$/.test(t.name),
+    ),
+  ],
+] as const
+---
+
+<section>
+  <h2>Токены</h2>
+  <p class="meta">
+    Повторяющиеся значения указаны для телефона, планшета (от 768 px) и компьютера (от 1024 px).
+  </p>
+  <div class="groups">
+    {groups.map(([label, items]) => (
+      <div>
+        <h3>{label}</h3>
+        <dl>
+          {items.map(({ name, value }) => (
+            <div class="row">
+              <dt>{name}</dt>
+              <dd class="row">
+                {value.startsWith('#') && <span style={'background:var(--' + name + ')'}></span>}
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    ))}
+  </div>
+</section>
+<style>
+  section {
+    border-top: var(--border);
+    padding-top: var(--s6);
+  }
+  p {
+    margin-top: var(--s2);
+  }
+  .groups {
+    margin-top: var(--s5);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s6) var(--s8);
+  }
+  dl {
+    margin-top: var(--s4);
+    font-size: var(--small);
+    font-variant-numeric: tabular-nums;
+  }
+  dl > div {
+    justify-content: space-between;
+    border-top: var(--border);
+    padding-block: var(--s2);
+  }
+  span {
+    display: block;
+    width: var(--s5);
+    height: var(--s5);
+    border: var(--border);
+    border-radius: var(--s1);
+  }
+  @media (max-width: 767.98px) {
+    .groups {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

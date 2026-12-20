@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content'
+const contacts = await getCollection('contacts', ({ data }) => data.visible && !data.hidden)
+---
+
+<div class="row contacts">
+  {contacts.map(({ data: c }) => (
+    <a class="icon-link" href={c.url} aria-label={c.label || c.kind} title={c.label || c.kind}>
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        {c.kind === 'email' ? (
+          <>
+            <rect x="2" y="4.5" width="20" height="15" rx="3" />
+            <path d="m3 6 9 7 9-7" />
+          </>
+        ) : c.kind === 'telegram' ? (
+          <path d="M2 11 22 3l-4 18-7-6 6-7-9 6zM11 15l-1 5 4-3" />
+        ) : c.kind === 'linkedin' ? (
+          <>
+            <rect x="2" y="2" width="20" height="20" rx="3" />
+            <path stroke-width="2.3" d="M7 10v7m0-10v-.2M11.5 10v7m0-4a3 3 0 0 1 6 0v4" />
+          </>
+        ) : (
+          <path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2" />
+        )}
+      </svg>
+    </a>
+  ))}
+</div>
+<style>
+  .contacts {
+    gap: 0;
+  }
+</style>

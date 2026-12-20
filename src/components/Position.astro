@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import Entry from './Entry.astro'
+import Tag from './Tag.astro'
+interface Props {
+  position: CollectionEntry<'positions'>['data']
+  courses: CollectionEntry<'courses'>['data'][]
+  tags: CollectionEntry<'tags'>['data'][]
+  period?: string
+}
+const { position: p, courses, tags, period } = Astro.props
+---
+
+<Entry period={p.dateLabel?.ru ?? period ?? ''}>
+  <h3>{p.role.ru}</h3>
+  <p>{[p.organization.ru, p.unit?.ru, p.context?.ru].filter(Boolean).join(' · ')}</p>
+  {p.description && <p>{p.description.ru}</p>}
+  {courses.map((course) => (
+    <details data-tags={course.tags.join(' ')}>
+      <summary>{course.title.ru}</summary>
+      {course.runs.map((run) => (
+        <div class="run">
+          <div class="meta">{[run.start, run.end].filter(Boolean).join(' — ')}</div>
+          {run.role && <p>{run.role.ru}</p>}
+          {run.duties && <p>{run.duties.ru}</p>}
+        </div>
+      ))}
+    </details>
+  ))}
+  <div class="row">
+    {tags
+      .filter((tag) => p.tags.includes(tag.id))
+      .map((tag) => (
+        <Tag>{tag.label.ru}</Tag>
+      ))}
+  </div>
+</Entry>
+<style>
+  h3::first-letter {
+    text-transform: uppercase;
+  }
+  .run {
+    padding-block: var(--s3);
+    border-top: var(--border);
+  }
+</style>

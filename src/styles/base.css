@@ -1,0 +1,130 @@
+@import './tokens.css';
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font: var(--normal) var(--body)/var(--leading) var(--font);
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+main {
+  flex: 1;
+  padding-block: var(--section);
+}
+.wrap {
+  width: min(calc(100% - 2 * var(--gutter)), var(--container));
+  margin-inline: auto;
+}
+.measure {
+  max-width: var(--measure);
+}
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+strong {
+  font-weight: var(--bold);
+  line-height: var(--tight);
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--h1);
+}
+h2 {
+  font-size: var(--h2);
+}
+h3 {
+  font-size: var(--h3);
+}
+a {
+  color: var(--accent);
+  text-underline-offset: var(--s1);
+}
+a:hover {
+  text-decoration-thickness: var(--ring);
+}
+button,
+summary {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+:focus-visible {
+  outline: var(--ring) solid var(--accent);
+  outline-offset: var(--ring);
+}
+svg {
+  width: var(--icon);
+  height: var(--icon);
+  display: block;
+  flex: none;
+}
+.meta,
+time {
+  color: var(--muted);
+  font-size: var(--small);
+  font-variant-numeric: tabular-nums;
+}
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.stack {
+  display: grid;
+  gap: var(--s3);
+  min-width: 0;
+}
+.stack > * {
+  min-width: 0;
+}
+section + section {
+  margin-top: var(--section);
+}
+summary {
+  font-weight: var(--medium);
+  padding-block: var(--s2);
+}
+summary::marker {
+  font-size: var(--small);
+}
+details[open] > summary {
+  margin-bottom: var(--s2);
+}
+.icon-link {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--target);
+  min-height: var(--target);
+  color: inherit;
+}
+.icon-link:hover {
+  color: var(--accent);
+}
+[data-ready] body {
+  transition:
+    background-color var(--motion),
+    color var(--motion);
+}
+
+[hidden] {
+  display: none !important;
+}

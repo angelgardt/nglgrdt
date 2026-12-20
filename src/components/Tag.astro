@@ -1,0 +1,45 @@
+---
+interface Props {
+  filter?: string
+  pressed?: boolean
+}
+const { filter, pressed = false } = Astro.props
+---
+
+{filter ? (
+  <button type="button" aria-pressed={pressed} data-filter={filter}>
+    <slot />
+  </button>
+) : (
+  <span>
+    <slot />
+  </span>
+)}
+<style>
+  button,
+  span {
+    border: var(--border);
+    border-radius: var(--pill);
+    padding: var(--s1) var(--s3);
+    font-size: var(--small);
+    line-height: var(--leading);
+    max-width: 100%;
+    text-align: left;
+  }
+  span {
+    color: var(--muted);
+  }
+  button {
+    border-color: var(--muted);
+    min-height: var(--target);
+    padding-inline: var(--s4);
+  }
+  button:hover {
+    border-color: currentColor;
+  }
+  button[aria-pressed='true'] {
+    color: var(--bg);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+</style>

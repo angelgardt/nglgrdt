@@ -1,0 +1,26 @@
+---
+import { ru } from '../i18n/ru'
+interface Props {
+  title: string
+  text?: string
+  link?: string
+}
+const { title, text, link } = Astro.props
+---
+
+<article class="stack">
+  <h3>{title}</h3>
+  {text && text !== 'TODO' && <p>{text}</p>}
+  {link && <a href={link}>{ru.toCV} →</a>}
+</article>
+<style>
+  article {
+    border: var(--border);
+    border-radius: var(--radius);
+    padding: var(--s5);
+    align-content: start;
+  }
+  h3::first-letter {
+    text-transform: uppercase;
+  }
+</style>
