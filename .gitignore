@@ -24,3 +24,6 @@ npm-debug.log*
 
 # Промежуточный файл скрипта миграции, входит в migration/REPORT.md
 migration/generated.md
+
+# Снимки Playwright для визуальной проверки
+/screenshots/

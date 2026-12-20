@@ -1,0 +1,15 @@
+export const en = {
+  menu: 'Menu',
+  theme: 'Theme',
+  system: 'system',
+  light: 'light',
+  dark: 'dark',
+  source: 'Source code',
+  contact: 'Contact me',
+  home: 'Home',
+  data: 'Data preview (in Russian)',
+  building: 'The site is under construction.',
+  missing: 'Page not found',
+  skip: 'Skip to content',
+  guide: 'Style guide',
+} as const

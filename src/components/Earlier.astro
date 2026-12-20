@@ -1,0 +1,21 @@
+---
+import { ru } from '../i18n/ru'
+interface Props {
+  count: number
+}
+---
+
+{Astro.props.count > 0 && (
+  <details>
+    <summary>
+      {ru.earlier} — {Astro.props.count}
+    </summary>
+    <slot />
+  </details>
+)}
+<style>
+  details {
+    border-block: var(--border);
+    padding-block: var(--s2);
+  }
+</style>

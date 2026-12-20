@@ -1,0 +1,63 @@
+---
+import { ru } from '../i18n/ru'
+import type { CollectionEntry } from 'astro:content'
+import Entry from './Entry.astro'
+interface Props {
+  education: CollectionEntry<'education'>['data']
+}
+const { education: e } = Astro.props
+const thesis = e.thesis
+---
+
+<Entry period={[e.start, e.end].filter(Boolean).join('–')}>
+  <h3>{e.university.ru}</h3>
+  {[e.faculty, e.department, e.program, e.track, e.specialty, e.qualification].map(
+    (field) => field && <p>{field.ru}</p>,
+  )}
+  {e.minor && (
+    <p>
+      {[e.minor.institute, e.minor.program, e.minor.specialty]
+        .map((field) => field?.ru)
+        .filter(Boolean)
+        .join(' · ')}
+    </p>
+  )}
+  {e.gpa && <p class="meta">GPA {e.gpa.ru}</p>}
+  {thesis && (
+    <details>
+      <summary>{ru.thesis}</summary>
+      <div class="stack">
+        <p>{thesis.title.ru}</p>
+        {(
+          [
+            [ru.supervisor, thesis.supervisor],
+            [ru.advisor, thesis.advisor],
+            [ru.reviewer, thesis.reviewer],
+          ] as const
+        ).map(
+          ([label, person]) =>
+            person && (
+              <p>
+                {label} — {person.name.ru}
+                {person.title && ', ' + person.title.ru}
+              </p>
+            ),
+        )}
+        {(
+          [
+            [ru.supervisor, thesis.grades?.supervisor],
+            [ru.reviewer, thesis.grades?.reviewer],
+            [ru.commission, thesis.grades?.commission],
+          ] as const
+        ).map(
+          ([label, grade]) =>
+            grade && (
+              <p class="meta">
+                {label} — {grade.ru}
+              </p>
+            ),
+        )}
+      </div>
+    </details>
+  )}
+</Entry>

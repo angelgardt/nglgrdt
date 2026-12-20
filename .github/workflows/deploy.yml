@@ -34,7 +34,17 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
-      # В pull request сайт только собирается, без публикации
+      - name: Check style guide
+        if: github.event_name == 'pull_request'
+        run: npm run screenshots
+      - name: Upload style guide screenshots
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: styleguide
+          path: screenshots/*-styleguide-*.png
+          if-no-files-found: error
+      # В pull request сайт не публикуется
       - name: Upload site
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5

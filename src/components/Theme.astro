@@ -1,0 +1,67 @@
+---
+import { ui } from '../i18n/ui'
+import type { Locale } from '../i18n/config'
+interface Props {
+  locale: Locale
+}
+const t = ui[Astro.props.locale]
+---
+
+<button
+  id="theme"
+  class="icon-link"
+  hidden
+  data-labels={[t.system, t.light, t.dark].map((v) => t.theme + ': ' + v).join('|')}
+>
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <g data-mode="system">
+      <rect x="2" y="4" width="20" height="13" rx="2" />
+      <path d="M12 17v4m-5 0h10" />
+    </g>
+    <g data-mode="light">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1" />
+    </g>
+    <path data-mode="dark" d="M21 14A9 9 0 0 1 10 3a9 9 0 0 0 11 11Z" />
+  </svg>
+</button>
+<style>
+  button[hidden],
+  [data-mode] {
+    display: none;
+  }
+  :global(html[data-theme='system']) [data-mode='system'],
+  :global(html[data-theme='dark']) [data-mode='dark'],
+  :global(html[data-theme='light']) [data-mode='light'] {
+    display: block;
+  }
+</style>
+<script>
+  const root = document.documentElement
+  const button = document.querySelector<HTMLButtonElement>('#theme')!
+  const modes = ['system', 'light', 'dark']
+  let i = modes.indexOf(root.dataset.theme ?? 'system')
+  function label() {
+    button.title = button.dataset.labels!.split('|')[i]
+    button.setAttribute('aria-label', button.title)
+  }
+  label()
+  button.hidden = false
+  button.onclick = () => {
+    i = (i + 1) % modes.length
+    root.dataset.ready = ''
+    root.dataset.theme = modes[i]
+    label()
+    try {
+      localStorage.setItem('theme', modes[i])
+    } catch {}
+  }
+</script>
