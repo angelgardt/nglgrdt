@@ -2,6 +2,7 @@
 import '../styles/base.css'
 import { getEntry } from 'astro:content'
 import { href } from '../lib/links'
+import { ru } from '../i18n/ru'
 import { ui } from '../i18n/ui'
 import { englishMode, locales, type Locale } from '../i18n/config'
 import Theme from '../components/Theme.astro'
@@ -19,7 +20,7 @@ const name = (await getEntry('profile', 'profile'))!.data.name[locale]
 const card = locale === 'en' && englishMode === 'card'
 const alt = locale === 'ru' ? 'en' : 'ru'
 const other = href('/', alt)
-const links: { url: string; text: string }[] = [{ url: href('/data/', 'ru'), text: t.data }]
+const links: { url: string; text: string }[] = [{ url: href('/cv/', 'ru'), text: ru.cv }]
 if (guide) links.push({ url: href('/styleguide/'), text: t.guide })
 ---
 

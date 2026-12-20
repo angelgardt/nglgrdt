@@ -1,4 +1,5 @@
 ---
+import { formatPeriod } from '../lib/display'
 import { ru } from '../i18n/ru'
 import type { CollectionEntry } from 'astro:content'
 import Entry from './Entry.astro'
@@ -9,7 +10,7 @@ const { education: e } = Astro.props
 const thesis = e.thesis
 ---
 
-<Entry period={[e.start, e.end].filter(Boolean).join('–')}>
+<Entry period={formatPeriod(e)}>
   <h3>{e.university.ru}</h3>
   {[e.faculty, e.department, e.program, e.track, e.specialty, e.qualification].map(
     (field) => field && <p>{field.ru}</p>,
