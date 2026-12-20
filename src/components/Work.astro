@@ -32,7 +32,7 @@ const items = courses.map((c) => {
     </div>
   )}
   {items.length > 0 && (
-    <div class="stack">
+    <div class="stack" data-subsection>
       <strong>{ru.courses}</strong>
       <Timeline items={items} years={2} expanded={old}>
         {(course: (typeof items)[number]) => (

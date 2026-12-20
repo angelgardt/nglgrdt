@@ -98,7 +98,7 @@ const earlier = rows.filter((r) => r.old)
       earlier.hidden = count === 0
       earlier.querySelector('summary span')!.textContent = String(count)
       group.hidden = rows.every((r) => r.hidden)
-      if (!parent && group.parentElement?.hasAttribute('data-subsection'))
+      if (group.parentElement?.hasAttribute('data-subsection'))
         group.parentElement.hidden = group.hidden
     }
     for (const section of document.querySelectorAll<HTMLElement>('section[data-filtered]')) {
