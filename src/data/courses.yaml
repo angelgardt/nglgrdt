@@ -98,7 +98,7 @@
       end: "2021-05"
       role: { ru: "автор курса, преподаватель", en: "Course Author, Teacher" }
       duties:
-        ru: "проектирование программы курса, разработка учебных материалов, разработка форм текущего и итогового контроля, проведение лекций и практических занятий, проверка домашних работы слушателей, проведение индивидуальных и групповых консультаций"
+        ru: "проектирование программы курса, разработка учебных материалов, разработка форм текущего и итогового контроля, проведение лекций и практических занятий, проверка домашних работ слушателей, проведение индивидуальных и групповых консультаций"
         en: "course program development, teaching materials development, current and final assessment development, lecturing, practical training, checking participants' homeworks, individual and group consultations"
   tags: [stats, teaching]
 

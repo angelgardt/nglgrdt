@@ -3,6 +3,7 @@
 
 name: { ru: "Антон Ангельгардт", en: "Anton Angelgardt" }
 authorName: "Ангельгардт"
+authorAliases: ["Angelgardt A."]
 positioning: { ru: "Преподаю статистику, анализ данных и психометрику", en: "TODO" }
 location: { ru: "Москва", en: "Moscow" }
 photo: "src/assets/photo.png"
