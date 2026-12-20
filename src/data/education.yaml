@@ -101,8 +101,8 @@
     ru: "Первый Санкт-Петербургский государственный университет им. акад. И. П. Павлова"
     en: "Pavlov First Saint Petersburg State Medical University"
   faculty:
-    ru: "лечебный факультет (специалитет)"
-    en: "Faculty of Medicine (Specialist's Degree)"
+    ru: "лечебный факультет (специалитет, обучение не завершено)"
+    en: "Faculty of Medicine (specialist programme, not completed)"
   track: { ru: "отделение спортивной медицины", en: "Sports Medicine Department" }
   specialty:
     ru: "специальность 31.05.01 «Лечебное дело»"

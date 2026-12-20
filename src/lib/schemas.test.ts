@@ -62,6 +62,12 @@ describe('текст на нескольких языках', () => {
       ],
     }
     expect(errorPaths(schemas.profile, profile)).toEqual([])
+    expect(errorPaths(schemas.profile, { ...profile, authorAliases: ['Angelgardt A.'] })).toEqual(
+      [],
+    )
+    expect(errorPaths(schemas.profile, { ...profile, authorAliases: [''] })).toEqual([
+      'authorAliases.0',
+    ])
     expect(errorPaths(schemas.profile, { ...profile, location: { ru: 'Москва' } })).toEqual([
       'location.en',
     ])
@@ -69,6 +75,13 @@ describe('текст на нескольких языках', () => {
 })
 
 describe('даты', () => {
+  it('подпись вместо дат допустима только у позиции без явных дат', () => {
+    const guest = { ...position, dateLabel: { ru: 'по запросу организаторов' } }
+    expect(errorPaths(schemas.positions, guest)).toEqual([])
+    expect(errorPaths(schemas.positions, { ...guest, start: '2021' })).toContain('dateLabel')
+    expect(errorPaths(schemas.positions, { ...guest, end: 'present' })).toContain('dateLabel')
+  })
+
   it('даты без кавычек приводятся к строкам', () => {
     const parsed = schemas.positions.parse({
       ...position,

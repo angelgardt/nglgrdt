@@ -114,6 +114,8 @@ export function buildSchemas(context: DataContext) {
     name: requiredEnTextSchema,
     /** Фамилия, которая выделяется в списке авторов публикаций. */
     authorName: z.string().min(1),
+    /** Другие варианты подписи владельца в списках авторов. */
+    authorAliases: z.array(z.string().trim().min(1)).optional(),
     positioning: requiredEnTextSchema,
     location: requiredEnTextSchema,
     /** Путь к фото от корня проекта. */
@@ -168,13 +170,19 @@ export function buildSchemas(context: DataContext) {
       unit: optionalText,
       /** Мероприятие, курс или проект, в рамках которого была роль. */
       context: optionalText,
-      /** Если даты не заданы, они вычисляются по курсам позиции. */
+      /** Подпись вместо дат у приглашённых преподавателей. */
+      dateLabel: optionalText,
+      /** Без подписи и явных дат период вычисляется по курсам позиции. */
       start: dateSchema.optional(),
       end: endDateSchema.optional(),
       description: optionalText,
       featured: z.boolean().default(false),
     })
     .superRefine(checkRange)
+    .refine((p) => !p.dateLabel || (!p.start && !p.end), {
+      path: ['dateLabel'],
+      error: 'Подпись вместо дат нельзя сочетать с полями start или end',
+    })
 
   const courses = z.strictObject({
     ...service,
