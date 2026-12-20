@@ -48,4 +48,11 @@ export const ru = {
     school: 'Школы, вебинары и курсы',
     mooc: 'MOOC',
   },
+  research: 'Исследования',
+  publications: 'Публикации',
+  projects: 'Проекты',
+  grants: 'Гранты',
+  conferences: 'Конференции',
+  talkTypes: { poster: 'Постерный доклад', talk: 'Доклад', workshop: 'Мастер-класс' },
+  status: { 'in-press': 'в печати', submitted: 'на рассмотрении' },
 } as const

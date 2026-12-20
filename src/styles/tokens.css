@@ -32,6 +32,7 @@
   --h3: 18px;
   --h2: 24px;
   --h1: 40px;
+  --page-title: clamp(var(--h2), 9vw, var(--h1));
   --leading: 1.6;
   --tight: 1.2;
   --s1: 4px;

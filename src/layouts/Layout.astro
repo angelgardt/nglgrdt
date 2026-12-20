@@ -2,6 +2,7 @@
 import '../styles/base.css'
 import { getEntry } from 'astro:content'
 import { href } from '../lib/links'
+import { sections } from '../sections'
 import { ru } from '../i18n/ru'
 import { ui } from '../i18n/ui'
 import { englishMode, locales, type Locale } from '../i18n/config'
@@ -21,6 +22,9 @@ const card = locale === 'en' && englishMode === 'card'
 const alt = locale === 'ru' ? 'en' : 'ru'
 const other = href('/', alt)
 const links: { url: string; text: string }[] = [{ url: href('/cv/', 'ru'), text: ru.cv }]
+if (!card)
+  for (const page of await sections())
+    links.push({ url: href('/' + page.id + '/', 'ru'), text: ru[page.id] })
 if (guide) links.push({ url: href('/styleguide/'), text: t.guide })
 ---
 
@@ -149,6 +153,7 @@ if (guide) links.push({ url: href('/styleguide/'), text: t.guide })
     min-height: var(--target);
   }
   nav {
+    flex-wrap: wrap;
     gap: var(--s5);
   }
   footer {
@@ -159,6 +164,21 @@ if (guide) links.push({ url: href('/styleguide/'), text: t.guide })
   }
   button {
     display: none;
+  }
+  @media (min-width: 768px) and (max-width: 1023.98px) {
+    header {
+      flex-wrap: wrap;
+    }
+    .navigation {
+      order: 1;
+      width: 100%;
+    }
+    nav {
+      width: 100%;
+      flex-wrap: wrap;
+      column-gap: var(--s4);
+      row-gap: var(--s1);
+    }
   }
   @media (max-width: 767.98px) {
     header {
