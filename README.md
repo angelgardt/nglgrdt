@@ -2,7 +2,7 @@
 
 CV-сайт Антона Ангельгардта. Статический сайт на [Astro](https://astro.build), публикуется на <https://angelgardt.github.io/nglgrdt/>.
 
-Сейчас на сайте заглушка и страница просмотра данных без оформления: идёт итерация 1 из [ТЗ](docs/spec.md).
+Итерация 1 опубликована. На сайте есть заглушка и [просмотр видимых данных](https://angelgardt.github.io/nglgrdt/ru/data/). Перед продолжением прочитайте [статус проекта](docs/status.md).
 
 ## Быстрый старт
 
@@ -12,18 +12,20 @@ CV-сайт Антона Ангельгардта. Статический сай
 git clone git@github.com:angelgardt/nglgrdt.git
 cd nglgrdt
 nvm use
-npm install
+npm ci
 npm run dev
 ```
 
-Сайт откроется на <http://localhost:4321/nglgrdt/>.
+После `nvm use` проверьте версию через `node -v` (ожидается `v24.x.x`). Если Node.js 24 ещё нет, выполните `nvm install` в корне проекта. В новом терминале повторите `nvm use`.
+
+Главная доступна по адресу <http://localhost:4321/nglgrdt/>. Для сверки CV откройте <http://localhost:4321/nglgrdt/ru/data/>. В режиме разработки там видны также скрытые записи, контакты и заметки.
 
 ## Команды
 
 | Команда               | Что делает                                     |
 | --------------------- | ---------------------------------------------- |
 | `npm run dev`         | локальный сервер с автообновлением             |
-| `npm run check`       | проверка типов                                 |
+| `npm run check`       | проверка типов и данных                        |
 | `npm test`            | unit-тесты                                     |
 | `npm run build`       | сборка в папку `dist/`                         |
 | `npm run preview`     | просмотр собранного сайта                      |
@@ -43,6 +45,6 @@ Push в ветку `master` запускает GitHub Actions: проверка,
 - [docs/content.md](docs/content.md) — файлы данных и их поля
 - [docs/decisions.md](docs/decisions.md) — журнал решений
 - [migration/REPORT.md](migration/REPORT.md) — отчёт миграции со старого сайта
-- [CLAUDE.md](CLAUDE.md) — правила проекта для Claude Code
+- [AGENTS.md](AGENTS.md) — общие правила работы в проекте. Claude Code подключает их через [CLAUDE.md](CLAUDE.md)
 
 Остальная документация появится в итерации 4.

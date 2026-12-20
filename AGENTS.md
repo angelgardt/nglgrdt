@@ -1,9 +1,11 @@
 # nglgrdt — CV-сайт Антона Ангельгардта
 
 Статический сайт на Astro, публикуется на https://angelgardt.github.io/nglgrdt/.
-ТЗ и текущая итерация — docs/spec.md. Журнал решений — docs/decisions.md.
+Текущий этап и открытые вопросы — docs/status.md. ТЗ — docs/spec.md. Журнал решений — docs/decisions.md.
 
 ## Команды
+
+Перед запуском выбери Node.js 24 через `nvm use` из корня проекта. В свежей копии установи зависимости через `npm ci`.
 
 - npm run dev — локальный сервер
 - npm run check — проверка типов и данных
